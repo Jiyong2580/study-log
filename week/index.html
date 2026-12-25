@@ -13,10 +13,21 @@
         <label>공부한 내용 <input name="title" required /></label>
         <label>시간(분) <input name="minutes" type="number" min="1" /></label>
         <button>추가</button>
+
       </form>
       <ul class="logs">
-        <li>HTML 구조 · 40분</li>
-        <li>CSS 배치 · 60분</li>
+        <li>
+          <!-- span: 글자 일부를 감싸는 태그. class로 이름을 붙여 CSS에서 꾸밈 -->
+          <span class="tag">HTML</span>
+          <p>HTML 구조 · 40분</p>
+          <!-- time: 날짜와 시간을 나타내는 태그 -->
+          <time datetime="2026-12-24">2026년 12월 24일</time>
+        </li>
+        <li>
+          <span class="tag">CSS</span>
+          <p>CSS 배치 · 60분</p>
+          <time datetime="2026-12-25">2026년 12월 25일</time>
+        </li>
       </ul>
     </main>
   </body>
