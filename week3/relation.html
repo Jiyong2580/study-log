@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      /* CSS: count라는 이름의 요소를 찾아 꾸밈 */
+      #count { color: blue; font-size: 40px; }
+    </style>
+  </head>
+  <body>
+    <!-- HTML: 화면에 있을 것들. id는 요소를 찾기 위한 이름표 -->
+    <p id="count">0</p>
+    <button id="add">1 더하기</button>
+
+    <script>
+      // JavaScript: 버튼을 찾아, 누르면 숫자를 바꿈
+      const count = document.querySelector("#count");
+      const add = document.querySelector("#add");
+      let number = 0;
+
+      add.addEventListener("click", () => {
+        number = number + 1;
+        count.textContent = number;
+      });
+    </script>
+  </body>
+</html>
