@@ -1,0 +1,27 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; }
+main { max-width: 720px; margin: 0 auto; padding: 24px; }
+form {display: flex; flex-direction: column; gap: 12px; }
+.logs {display: grid; gap: 12px; padding: 0; list-style: none; }
+.logs li {padding: 16px; border: 1px solid #ccc; border-radius: 8px; }
+@media (min-width: 600px) {
+  form { flex-direction: row; align-items: end; }
+  .logs {grid-template-columns: 1fr 1fr; }
+}
+/* 카드: 배경색과 안쪽 여백 */
+.logs li { background: #f5f8ff; padding: 20px; }
+
+/* 카드 안의 글: 위아래 간격 */
+.logs p { margin: 12px 0; }
+
+/* 태그: 색이 있는 둥근 이름표 */
+.tag {
+  background: #2456c7;   /* 배경색 */
+  color: white;          /* 글자색 */
+  padding: 4px 10px;     /* 위아래 4px, 좌우 10px */
+  border-radius: 999px;  /* 값이 크면 양 끝이 둥글어짐 */
+  font-size: 14px;
+}
+
+/* 날짜: 작고 흐리게 */
+.logs time { color: #666; font-size: 14px; }
