@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "target": "ES2024",
+    "module": "NodeNext",
+    "types": ["node"],
+    // 타입을 엄격하게 검사
+    "strict": true,
+    // 검사만 하고 파일은 만들지 않음
+    "noEmit": true,
+    // import에 .ts 확장자를 쓸 수 있게 함
+    "allowImportingTsExtensions": true,
+    // Node.js가 바로 실행할 수 있는 TypeScript 문법만 허용
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": true
+  },
+  "include": ["src", "test"]
+}
