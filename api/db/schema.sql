@@ -18,3 +18,8 @@ CREATE TABLE logs (
 
 -- "한 사용자의 최신 기록"을 빨리 찾기 위한 인덱스
 CREATE INDEX logs_user_created_idx ON logs (user_id, created_at DESC);
+CREATE TABLE sessions (
+  token_hash TEXT PRIMARY KEY,
+  user_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  expires_at TIMESTAMPTZ NOT NULL
+);

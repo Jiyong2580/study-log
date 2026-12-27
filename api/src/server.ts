@@ -1,12 +1,15 @@
 import express from "express";
 import { z } from "zod";
 import { pool } from "./db.ts";
-
+import cookieParser from "cookie-parser";
+import { auth, requireUser } from "./auth.ts";
 const app = express();
 app.use(express.json()); // JSON 본문을 req.body로 읽습니다
+app.use(cookieParser());
+app.use("/api/auth", auth);
+app.use("/api/logs", requireUser);
 
 
-const USER_ID = 1; // 9주차에 로그인한 사용자로 바꿉니다
 // coerce: 글자 "3"을 숫자 3으로 바꾼 뒤 검사. 최댓값은 INTEGER의 한계
 const LogId = z.coerce.number().int().positive().max(2147483647);
 
@@ -15,7 +18,7 @@ app.get("/api/logs", async (req, res) => {
   const { rows } = await pool.query(
     `SELECT id, title, minutes FROM logs
      WHERE user_id = $1 ORDER BY created_at DESC LIMIT 100`,
-    [USER_ID],
+    [res.locals.userId],
   );
   res.json(rows);
 });
@@ -29,7 +32,7 @@ app.post("/api/logs", async (req, res) => {
     // RETURNING: 저장한 행을 바로 돌려받음
     `INSERT INTO logs (user_id, title, minutes)
      VALUES ($1, $2, $3) RETURNING id, title, minutes`,
-    [USER_ID, input.data.title, input.data.minutes],
+    [res.locals.userId, input.data.title, input.data.minutes],
   );
   res.status(201).json(rows[0]);
 });
@@ -40,7 +43,7 @@ app.delete("/api/logs/:id", async (req, res) => {
   const result = id.success
     ? await pool.query("DELETE FROM logs WHERE id = $1 AND user_id = $2", [
         id.data,
-        USER_ID,
+        res.locals.userId,
       ])
     : null;
   // rowCount는 지워진 행의 수. 0이거나 id가 잘못됐으면 404
@@ -70,7 +73,7 @@ app.patch("/api/logs/:id", async (req, res) => {
      SET title = COALESCE($1, title), minutes = COALESCE($2, minutes)
      WHERE id = $3 AND user_id = $4
      RETURNING id, title, minutes`,
-    [input.data.title, input.data.minutes, id.data, USER_ID],
+    [input.data.title, input.data.minutes, id.data, res.locals.userId],
   );
   if (!rows[0]) {
     return res.status(404).json({ error: "기록을 찾을 수 없습니다" });
